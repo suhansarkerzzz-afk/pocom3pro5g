@@ -69,7 +69,7 @@ The device tree README says proprietary blobs are not included and must be extra
 
 - [x] Sync manifest prepared for AxionOS 23.2 and camellia dependencies.
 - [x] Separate Axion product patch drafted.
-- [ ] Dry-run product patch against the exact synced device tree.
+- [x] Patch syntax and hunk check passed against the exact upstream AndroidProducts.mk content fetched from the device-tree branch (temporary test checkout; not yet applied to a full synced source tree).
 - [ ] Confirm product's India fallback fingerprint from stock firmware.
 - [ ] Extract and validate proprietary blobs.
 - [ ] Review every shared-repository patch against the current Axion revision.
