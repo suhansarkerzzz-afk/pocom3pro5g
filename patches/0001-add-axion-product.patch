@@ -8,8 +8,7 @@ diff --git a/AndroidProducts.mk b/AndroidProducts.mk
 index 779a0f778457cc770787b14f66a4d7ef3daad417..0000000000000000000000000000000000000000 100644
 --- a/AndroidProducts.mk
 +++ b/AndroidProducts.mk
-@@ -7,9 +7,11 @@
- 
+@@ -8,7 +8,9 @@
  PRODUCT_MAKEFILES := \
 -    $(LOCAL_DIR)/lineage_camellia.mk
 +    $(LOCAL_DIR)/lineage_camellia.mk \
@@ -26,7 +25,7 @@ new file mode 100644
 index 0000000000000000000000000000000000000000..0000000000000000000000000000000000000000
 --- /dev/null
 +++ b/axion_camellia.mk
-@@ -0,0 +1,19 @@
+@@ -0,0 +1,22 @@
 +#
 +# Copyright (C) 2026 The AxionOS Project
 +# Copyright (C) 2026 The LineageOS Project
