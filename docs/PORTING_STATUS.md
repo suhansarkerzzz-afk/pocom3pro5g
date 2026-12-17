@@ -26,7 +26,7 @@ git apply --check /path/to/pocom3pro5g/patches/0001-add-axion-product.patch
 git apply /path/to/pocom3pro5g/patches/0001-add-axion-product.patch
 ```
 
-**Important unresolved mismatch:** the inherited `lineage_camellia.mk` sets a Redmi M2103K19C fallback model and a Redmi global MIUI fingerprint (`V14.0.6.0.TKSMIXM`). The Axion overlay changes the brand/model to POCO / M2103K19PI but does not replace `PRODUCT_BUILD_PROP_OVERRIDES`, so the resulting build may advertise a POCO model with a Redmi global fingerprint. The correct India fingerprint/build description has not been verified. Do not ship this product identity until the exact India stock firmware values are confirmed. See [AXION_PATCH_RISK_REVIEW.md](AXION_PATCH_RISK_REVIEW.md).
+**India fingerprint blocker confirmed:** device-tree runtime libinit correctly maps `camelliap` to POCO / M2103K19PI, but inherited `PRODUCT_BUILD_PROP_OVERRIDES` still pins the Global fingerprint `V14.0.6.0.TKSMIXM`. India stock firmware is `V14.0.6.0.TKSINXM`; exact India `BuildFingerprint` and `BuildDesc` still need extraction from the official factory image. Do not guess these values. See [AXION_PATCH_RISK_REVIEW.md](AXION_PATCH_RISK_REVIEW.md).
 
 ## 4. Android 16 / 4.14 kernel constraint
 
@@ -104,3 +104,6 @@ The review is manifest-level only. No full sync, patch application against check
 ## 12. Patch and product risk review (2026-12-17)
 
 A detailed source-level risk review is recorded in [AXION_PATCH_RISK_REVIEW.md](AXION_PATCH_RISK_REVIEW.md). Key blockers: the inherited Redmi/global fingerprint is not validated for M2103K19PI; the Wi-Fi configure-chip patch is in the wrong layer and must be investigated in the MediaTek wrapper; several shared patches require API, scope, and test review before application. No patches have been applied to a full synced Android source checkout.
+
+
+Official India factory package identified for source-property/blob extraction (not for flashing): `camellia_in_global_images_V14.0.6.0.TKSINXM_20230922.0000.00_13.0_in_940393ef3c.tgz`, MD5 `940393ef3cb6e722b8953ad14247dc16`. Exact fingerprint extraction remains pending.
