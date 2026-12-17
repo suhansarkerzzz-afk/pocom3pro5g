@@ -26,7 +26,7 @@ git apply --check /path/to/pocom3pro5g/patches/0001-add-axion-product.patch
 git apply /path/to/pocom3pro5g/patches/0001-add-axion-product.patch
 ```
 
-The inherited base carries the shared Redmi/camellia stock fingerprint override. Upstream libinit deliberately leaves the fingerprint unchanged while resolving brand, model and market name from the boot SKU; for this target it resolves to POCO / M2103K19PI / POCO M3 Pro 5G. Do not rewrite the fingerprint without checking the matching India factory firmware and the upstream device-tree rationale.
+**Important unresolved mismatch:** the inherited `lineage_camellia.mk` sets a Redmi M2103K19C fallback model and a Redmi global MIUI fingerprint (`V14.0.6.0.TKSMIXM`). The Axion overlay changes the brand/model to POCO / M2103K19PI but does not replace `PRODUCT_BUILD_PROP_OVERRIDES`, so the resulting build may advertise a POCO model with a Redmi global fingerprint. The correct India fingerprint/build description has not been verified. Do not ship this product identity until the exact India stock firmware values are confirmed. See [AXION_PATCH_RISK_REVIEW.md](AXION_PATCH_RISK_REVIEW.md).
 
 ## 4. Android 16 / 4.14 kernel constraint
 
@@ -99,3 +99,8 @@ A separate review is recorded in [AXION_MANIFEST_REVIEW.md](AXION_MANIFEST_REVIE
 - Bluetooth global-behavior patches need device-scoped/opt-in review before inclusion.
 
 The review is manifest-level only. No full sync, patch application against checked-out source, compile, ROM package, flash or hardware test has been performed.
+
+
+## 12. Patch and product risk review (2026-12-17)
+
+A detailed source-level risk review is recorded in [AXION_PATCH_RISK_REVIEW.md](AXION_PATCH_RISK_REVIEW.md). Key blockers: the inherited Redmi/global fingerprint is not validated for M2103K19PI; the Wi-Fi configure-chip patch is in the wrong layer and must be investigated in the MediaTek wrapper; several shared patches require API, scope, and test review before application. No patches have been applied to a full synced Android source checkout.
