@@ -8,7 +8,7 @@ Baseline: AxionOS lineage-23.2 (Android 16), camellia device tree lineage-23.2
 
 ### 1. India product identity is not build-fingerprint validated
 
-The inherited `lineage_camellia.mk` sets a Redmi M2103K19C fallback identity and explicitly sets a MIUI 14 global build fingerprint:
+The inherited `lineage_camellia.mk` explicitly sets a MIUI 14 global build fingerprint:
 
 ```make
 PRODUCT_BRAND := Redmi
@@ -16,9 +16,9 @@ PRODUCT_MODEL := M2103K19C
 BuildFingerprint=Redmi/camellia/camellia:13/TP1A.220624.014/V14.0.6.0.TKSMIXM:user/release-keys
 ```
 
-The Axion overlay changes `PRODUCT_BRAND` and `PRODUCT_MODEL` to POCO / M2103K19PI, but it does not replace `PRODUCT_BUILD_PROP_OVERRIDES`. Therefore the build can still carry the Redmi M2103K19C fingerprint while advertising the POCO India model. The current status document's statement that the inherited base fingerprint is appropriate for India is not established.
+The Axion overlay sets the POCO / M2103K19PI build identity, and the device tree's runtime libinit correctly maps SKU `camelliap` to POCO / M2103K19PI. However, `PRODUCT_BUILD_PROP_OVERRIDES` still pins the **Global** fingerprint `V14.0.6.0.TKSMIXM`. Public firmware references confirm the India stock package is `V14.0.6.0.TKSINXM` (Android 13, September 2023 SPL), but I could not independently verify the exact India `BuildFingerprint` and `BuildDesc` strings from the factory image.
 
-**Action:** do not invent a fingerprint. Obtain the exact India stock firmware fingerprint/build description, then add a SKU-correct product override or implement a verified runtime SKU selection. Keep the existing runtime libinit selection intact.
+**Action:** region mismatch is confirmed; exact replacement values remain unverified. Do not guess them. Obtain/extract the official India factory image and read its build properties, then set the matching India fingerprint/build description. Keep runtime libinit SKU selection intact.
 
 ### 2. Wi-Fi configure-chip patch is at the wrong layer
 
@@ -70,5 +70,7 @@ The device product explicitly packages `FMRadio` and `vendor.lineage.livedisplay
 - [ ] Flash and validate on the exact M2103K19PI handset after backup.
 
 ## Environment limitation
+
+The official India firmware reference lists fastboot package `camellia_in_global_images_V14.0.6.0.TKSINXM_20230922.0000.00_13.0_in_940393ef3c.tgz` with MD5 `940393ef3cb6e722b8953ad14247dc16`; use this exact region package as the source for extracting build properties and proprietary blobs. Do not flash it merely to inspect the fingerprint.
 
 The current assistant Linux workspace has insufficient disk/RAM for a full AOSP/Android 16 source sync and build, and direct GitHub DNS access is unavailable there. GitHub source review and repository documentation can continue, but no ROM build or boot test is claimed.
