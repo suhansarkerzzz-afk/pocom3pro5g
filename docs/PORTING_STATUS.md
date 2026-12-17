@@ -87,6 +87,10 @@ The upstream camellia install guide says recovery is part of the boot image and 
 
 A separate review is recorded in [AXION_MANIFEST_REVIEW.md](AXION_MANIFEST_REVIEW.md).
 
+- Added `hardware/lineage/interfaces` because the device tree uses the LiveDisplay sysfs HAL, and `packages/apps/FMRadio` because `device.mk` explicitly packages `FMRadio`. Both use the `lineage-23.2` branch.
+- Compared patch old-file blob IDs with the exact Axion `lineage-23.2` files for Wi-Fi, Bluetooth, Sensors, Codec2, LiveDisplay and FMRadio. All checked target files match their patch base IDs. This is source-base verification, not a local `git apply --check`.
+- Bluetooth sniff-subrating and stray HCI-response fixes remain subject to device-scoped/opt-in review before inclusion.
+
 - Axion's `default.xml` defines the `github`, `private` and `aosp` remotes; the current local manifest remote names are valid.
 - The device-specific MediaTek/Xiaomi/kernel/IMS/clang dependencies are absent from Axion's default manifest and are supplied by the camellia local manifest.
 - Axion's default manifest contains the Wi-Fi, Bluetooth, Sensors and frameworks/av patch target projects.
