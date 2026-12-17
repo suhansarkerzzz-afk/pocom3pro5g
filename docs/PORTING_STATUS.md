@@ -26,7 +26,7 @@ git apply --check /path/to/pocom3pro5g/patches/0001-add-axion-product.patch
 git apply /path/to/pocom3pro5g/patches/0001-add-axion-product.patch
 ```
 
-The inherited base currently carries a Redmi build fingerprint override. The correct India stock fingerprint has not yet been verified, so this must be resolved from matching stock firmware before release signing / CTS claims. The device tree's runtime SKU identity code must remain intact.
+The inherited base carries the shared Redmi/camellia stock fingerprint override. Upstream libinit deliberately leaves the fingerprint unchanged while resolving brand, model and market name from the boot SKU; for this target it resolves to POCO / M2103K19PI / POCO M3 Pro 5G. Do not rewrite the fingerprint without checking the matching India factory firmware and the upstream device-tree rationale.
 
 ## 4. Android 16 / 4.14 kernel constraint
 
