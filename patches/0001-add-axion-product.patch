@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] camellia: add AxionOS 23.2 product
+
+Apply from the root of android_device_xiaomi_camellia after syncing
+AxionOS lineage-23.2. This leaves the existing LineageOS product intact.
+
+diff --git a/AndroidProducts.mk b/AndroidProducts.mk
+index 779a0f778457cc770787b14f66a4d7ef3daad417..0000000000000000000000000000000000000000 100644
+--- a/AndroidProducts.mk
++++ b/AndroidProducts.mk
+@@ -7,9 +7,11 @@
+ 
+ PRODUCT_MAKEFILES := \
+-    $(LOCAL_DIR)/lineage_camellia.mk
++    $(LOCAL_DIR)/lineage_camellia.mk \
++    $(LOCAL_DIR)/axion_camellia.mk
+ 
+ COMMON_LUNCH_CHOICES := \
+     lineage_camellia-bp4a-user \
+     lineage_camellia-bp4a-userdebug \
+-    lineage_camellia-bp4a-eng
++    lineage_camellia-bp4a-eng \
++    axion_camellia-bp4a-userdebug
+diff --git a/axion_camellia.mk b/axion_camellia.mk
+new file mode 100644
+index 0000000000000000000000000000000000000000..0000000000000000000000000000000000000000
+--- /dev/null
++++ b/axion_camellia.mk
+@@ -0,0 +1,19 @@
++#
++# Copyright (C) 2026 The AxionOS Project
++# Copyright (C) 2026 The LineageOS Project
++#
++# SPDX-License-Identifier: Apache-2.0
++#
++
++# AxionOS device integration flags must be set before inheriting the
++# Lineage-compatible device product.
++TARGET_DISABLE_EPPE := true
++TARGET_INCLUDE_AXFX := true
++
++$(call inherit-product, device/xiaomi/camellia/lineage_camellia.mk)
++
++# AxionOS product identity. The device tree's libinit selects the final
++# per-SKU identity at boot; these values are safe fallback values for the
++# verified India POCO M3 Pro 5G target.
++PRODUCT_NAME := axion_camellia
++PRODUCT_DEVICE := camellia
++PRODUCT_MANUFACTURER := Xiaomi
++PRODUCT_BRAND := POCO
++PRODUCT_MODEL := M2103K19PI
