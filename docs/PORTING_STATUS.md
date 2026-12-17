@@ -26,7 +26,7 @@ git apply --check /path/to/pocom3pro5g/patches/0001-add-axion-product.patch
 git apply /path/to/pocom3pro5g/patches/0001-add-axion-product.patch
 ```
 
-**India fingerprint blocker confirmed:** device-tree runtime libinit correctly maps `camelliap` to POCO / M2103K19PI, but inherited `PRODUCT_BUILD_PROP_OVERRIDES` still pins the Global fingerprint `V14.0.6.0.TKSMIXM`. India stock firmware is `V14.0.6.0.TKSINXM`; exact India `BuildFingerprint` and `BuildDesc` still need extraction from the official factory image. Do not guess these values. See [AXION_PATCH_RISK_REVIEW.md](AXION_PATCH_RISK_REVIEW.md).
+**India fingerprint blocker confirmed:** device-tree runtime libinit correctly maps `camelliap` to POCO / M2103K19PI, but inherited `PRODUCT_BUILD_PROP_OVERRIDES` still pins the Global fingerprint `V14.0.6.0.TKSMIXM`. India stock firmware is `V14.0.6.0.TKSINXM`. A separate POCO device-tree fork publishes a candidate India `BUILD_FINGERPRINT` and `PRIVATE_BUILD_DESC`, but the pair conflicts internally (Android 12 / SP1A in the fingerprint vs Android 13 / TP1A in the description). Public dump metadata supports the Android 13 build description, not the exact fingerprint. Do not copy the candidate values until verified from the exact factory image or a stock M2103K19PI device. See [AXION_PATCH_RISK_REVIEW.md](AXION_PATCH_RISK_REVIEW.md).
 
 ## 4. Android 16 / 4.14 kernel constraint
 
@@ -70,7 +70,7 @@ The device tree README says proprietary blobs are not included and must be extra
 - [x] Sync manifest prepared for AxionOS 23.2 and camellia dependencies.
 - [x] Separate Axion product patch drafted.
 - [x] Patch syntax and hunk check passed against the exact upstream AndroidProducts.mk content fetched from the device-tree branch (temporary test checkout; not yet applied to a full synced source tree).
-- [ ] Confirm product's India fallback fingerprint from stock firmware.
+- [ ] Resolve candidate India BuildDesc/fingerprint Android-version mismatch from stock firmware; then set the verified POCO India fingerprint.
 - [ ] Extract and validate proprietary blobs.
 - [ ] Review every shared-repository patch against the current Axion revision.
 - [ ] Complete a clean userdebug build.
@@ -94,7 +94,7 @@ A separate review is recorded in [AXION_MANIFEST_REVIEW.md](AXION_MANIFEST_REVIE
 - The Wi-Fi configure-chip patch is flagged by its maintainer as belonging in the MediaTek HAL wrapper layer; it must not be blindly applied to the framework.
 - Bluetooth global-behavior patches need device-scoped/opt-in review before inclusion.
 
-The review is manifest-level only. No full sync, patch application against checked-out source, compile, ROM package, flash or hardware test has been performed.
+The review is manifest-level only. A public device-tree fork and POCO build dump were also checked for India build identity; they expose a candidate fingerprint/build-description pair with an Android-version mismatch, so no fingerprint change has been made. No full sync, patch application against checked-out source, compile, ROM package, flash or hardware test has been performed.
 
 ## 12. Patch and product risk review (2026-12-17)
 
