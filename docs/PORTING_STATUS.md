@@ -13,15 +13,28 @@ The common upstream tree supports five model identifiers with runtime hardware s
 - Kernel: `https://github.com/cristidclxvi/android_kernel_xiaomi_camellia`, branch `lineage-23.2`, 4.14.357-openela.
 - Connectivity modules: `https://github.com/cristidclxvi/android_kernel_modules_xiaomi_camellia`, branch `lineage-23.2`.
 
-AxionOS explicitly supports LineageOS-compatible device trees. Its device makefile integration requires `TARGET_DISABLE_EPPE := true` and inheriting `vendor/lineage/config/common_full_phone.mk`. AxionFx is optional and must be enabled only if intentionally wanted.
+AxionOS explicitly supports LineageOS-compatible device trees. Its device makefile integration requires `TARGET_DISABLE_EPPE := true` and inheriting `vendor/lineage/config/common_full_phone.mk`. AxionFx is optional; the proposed product enables it.
 
-## 3. Android 16 / 4.14 kernel constraint
+## 3. Product integration patch
+
+`patches/0001-add-axion-product.patch` adds a separate `axion_camellia` product and lunch choice. It inherits the existing device product rather than replacing the LineageOS product. It sets the Axion flags before inheritance and uses the verified India POCO model as fallback identity.
+
+Apply it from the root of the synced device-tree checkout only after validating the source revision:
+
+```bash
+git apply --check /path/to/pocom3pro5g/patches/0001-add-axion-product.patch
+git apply /path/to/pocom3pro5g/patches/0001-add-axion-product.patch
+```
+
+The inherited base currently carries a Redmi build fingerprint override. The correct India stock fingerprint has not yet been verified, so this must be resolved from matching stock firmware before release signing / CTS claims. The device tree's runtime SKU identity code must remain intact.
+
+## 4. Android 16 / 4.14 kernel constraint
 
 Android 16's BPF loader and `netd` expect a 5.10-level BPF feature set. The camellia 4.14 kernel source carries a Linux 5.10 BPF backport and the device product properties set `ro.bpf.kver_override=5.10.239`. Do not replace this kernel with an arbitrary stock 4.14 tree or remove the BPF compatibility work.
 
 The device tree disables VINTF kernel-requirement enforcement because required `HAVE_MOVE_PMD` / `HAVE_MOVE_PUD` features do not exist in 4.14, and disables UFFD GC because the kernel lacks the needed userfaultfd support.
 
-## 4. Device-tree items to preserve
+## 5. Device-tree items to preserve
 
 The source tree contains extensive device-specific configuration for:
 - MT6833 radio / IMS / VoLTE and modem profiles;
@@ -33,7 +46,7 @@ The source tree contains extensive device-specific configuration for:
 
 Do not simplify or replace `BoardConfig.mk`, `device.mk`, `proprietary-files.txt`, init scripts, sepolicy, SKU configuration or kernel module order without checking the reason each item exists.
 
-## 5. Patches requiring Axion compatibility review
+## 6. Patches requiring Axion compatibility review
 
 The device tree's `patches/README.md` lists patches to shared LineageOS repositories. These patches are not automatically applied by syncing the device tree. Before applying each patch:
 1. Identify the exact Axion manifest revision of the target project.
@@ -44,19 +57,20 @@ The device tree's `patches/README.md` lists patches to shared LineageOS reposito
 
 Patch families include Wi-Fi HAL/configuration/hotspot behavior, LiveDisplay, Bluetooth controller quirks and reconnect handling, FM RDS LP64 structure, sensor vendor type handling, and MediaTek Codec2 dequeue-fence cleanup. Some patches are explicitly described by their author as needing an upstreamable/opt-in form; do not ship those globally without reviewing the scope.
 
-## 6. India SKU behavior
+## 7. India SKU behavior
 
 The target SKU is `camelliap`. NFC is not present on this SKU; do not advertise or force-enable NFC. The device tree's runtime SKU identity logic should be preserved. The maintainer's notes say the India variants have not been independently tested, so successful boot on another camellia SKU is not sufficient proof.
 
-## 7. Proprietary blobs and firmware
+## 8. Proprietary blobs and firmware
 
 The device tree README says proprietary blobs are not included and must be extracted from stock MIUI 14 V14.0.6.0 using its `extract-files.py`. The build also uses a pinned MediaTek IMS repository and a dedicated clang r383902 toolchain for the 4.14 kernel. Use matching stock firmware/vendor files; do not substitute random firmware packages.
 
-## 8. Build gate checklist
+## 9. Build gate checklist
 
-- [ ] Sync AxionOS and all local-manifest projects.
-- [ ] Add Axion product makefile and lunch choice without changing the existing Lineage product.
-- [ ] Confirm the product's fallback brand/model/fingerprint values for the India SKU.
+- [x] Sync manifest prepared for AxionOS 23.2 and camellia dependencies.
+- [x] Separate Axion product patch drafted.
+- [ ] Dry-run product patch against the exact synced device tree.
+- [ ] Confirm product's India fallback fingerprint from stock firmware.
 - [ ] Extract and validate proprietary blobs.
 - [ ] Review every shared-repository patch against the current Axion revision.
 - [ ] Complete a clean userdebug build.
@@ -65,6 +79,6 @@ The device tree README says proprietary blobs are not included and must be extra
 - [ ] Flash only after a complete backup and a reviewed recovery procedure.
 - [ ] Record real-device test results; never infer them from a successful compile.
 
-## 9. Known install cautions from the device tree
+## 10. Known install cautions from the device tree
 
 The upstream camellia install guide says recovery is part of the boot image and the device has no separate recovery partition. It warns that `fastboot -w` does not correctly format userdata on this device; first installation requires formatting data from the bundled recovery. These instructions must be rechecked against the final Axion package before use.
