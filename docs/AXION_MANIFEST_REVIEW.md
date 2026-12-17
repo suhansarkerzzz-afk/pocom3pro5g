@@ -63,9 +63,10 @@ It documents `TARGET_INCLUDE_AXFX := true` as optional. The current separate pro
 - [x] Device-tree local dependency paths compared with default manifest.
 - [x] Patch target paths compared with default manifest.
 - [x] Axion product integration guidance checked against README.mkdn.
-- [ ] Exact-revision apply checks for each applicable shared-repository patch.
-- [ ] Identify valid Android 16 LiveDisplay project source/path.
-- [ ] Decide whether FMRadio is intentionally included.
+- [x] Add missing LiveDisplay HAL and FMRadio projects to local manifest.
+- [x] Compare old-file Git blob IDs for reviewed patches against Axion branch files; all checked targets match.
+- [ ] Run local `git apply --check` for each patch in a full source checkout.
+- [ ] Adapt or gate Bluetooth controller patches as device-scoped behavior.
 - [ ] Full repo sync, build, package inspection and device validation.
 
 ## Important limitation
