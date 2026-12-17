@@ -82,3 +82,16 @@ The device tree README says proprietary blobs are not included and must be extra
 ## 10. Known install cautions from the device tree
 
 The upstream camellia install guide says recovery is part of the boot image and the device has no separate recovery partition. It warns that `fastboot -w` does not correctly format userdata on this device; first installation requires formatting data from the bundled recovery. These instructions must be rechecked against the final Axion package before use.
+
+## 11. Axion manifest compatibility review (2026-12-17)
+
+A separate review is recorded in [AXION_MANIFEST_REVIEW.md](AXION_MANIFEST_REVIEW.md).
+
+- Axion's `default.xml` defines the `github`, `private` and `aosp` remotes; the current local manifest remote names are valid.
+- The device-specific MediaTek/Xiaomi/kernel/IMS/clang dependencies are absent from Axion's default manifest and are supplied by the camellia local manifest.
+- Axion's default manifest contains the Wi-Fi, Bluetooth, Sensors and frameworks/av patch target projects.
+- It does not contain `hardware/lineage/interfaces` or `packages/apps/FMRadio`; the LiveDisplay and FM RDS patches are therefore blocked until their project sources are deliberately resolved.
+- The Wi-Fi configure-chip patch is flagged by its maintainer as belonging in the MediaTek HAL wrapper layer; it must not be blindly applied to the framework.
+- Bluetooth global-behavior patches need device-scoped/opt-in review before inclusion.
+
+The review is manifest-level only. No full sync, patch application against checked-out source, compile, ROM package, flash or hardware test has been performed.
